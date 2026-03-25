@@ -210,7 +210,7 @@ function dashboardHTML(code: string) {
 </head>
 <body>
   <div class="wrap">
-    <a href="/" class="back-link">\u2190 Home</a>
+    <a href="/" class="back-link" id="back-link">\u2190 ${isGlobal ? "My Club" : "Home"}</a>
     <h1 id="title"></h1>
     <div class="subtitle" id="date-range"></div>
 
@@ -280,6 +280,19 @@ function dashboardHTML(code: string) {
         var btn = this;
         setTimeout(function() { btn.textContent = "Copy"; }, 2000);
       });
+    }
+
+    // Global page: back link goes to referrer group or fallback to home
+    if (IS_GLOBAL) {
+      var backLink = document.getElementById("back-link");
+      if (backLink) {
+        var ref = document.referrer;
+        var groupMatch = ref && ref.match(/\\/g\\/([a-zA-Z0-9]+)/);
+        if (groupMatch && groupMatch[1].toLowerCase() !== "global") {
+          backLink.href = "/g/" + groupMatch[1];
+        }
+        // else: keeps default href="/"
+      }
     }
 
     // Global navigation button
